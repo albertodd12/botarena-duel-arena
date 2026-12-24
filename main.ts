@@ -1,3 +1,4 @@
+// BotArena v2 entry program — 8 bots, 84 league duels, 5,040 sealed bids.
 // BotArena entry program (Node 22, standard library only): copies game/ and
 // screenshots/ to /output and writes /output/dossier.json with the vendored
 // make.fun library, unchanged. The app itself is plain static files under
