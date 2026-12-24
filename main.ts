@@ -47,15 +47,17 @@ try {
 }
 
 // Leave every output readable by the collector (files 0644, folders 0755).
-const chmodTree = (dir: string): void => {
-  chmodSync(dir, 0o755);
+// Never chmod the output root itself: in the grader it is a mount point
+// owned by root, and chmod on it fails with EPERM.
+const chmodTree = (dir: string, isRoot = false): void => {
+  if (!isRoot) chmodSync(dir, 0o755);
   for (const e of readdirSync(dir, { withFileTypes: true })) {
     const path = join(dir, e.name);
     if (e.isDirectory()) chmodTree(path);
     else chmodSync(path, 0o644);
   }
 };
-chmodTree(out);
+chmodTree(out, true);
 
 // ---- dossier refusals: this block is the same in every make.fun game and app kit's main.ts ----
 
